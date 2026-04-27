@@ -1,0 +1,45 @@
+services:
+  oxm-vision:
+    build: .
+    image: oxm-vision:latest
+    runtime: nvidia
+    privileged: true
+    network_mode: host
+    restart: unless-stopped
+    logging:
+      driver: json-file
+      options:
+        max-size: "50m"
+        max-file: "5"
+    devices:
+      - /dev/video1:/dev/video1
+      - /dev/video2:/dev/video2
+      - /dev/snd:/dev/snd
+    volumes:
+      - /home/oxmorion/yolo:/yolo:ro
+      - /mnt/nvme/oxm-vision/audio_clips:/app/audio_clips
+      - /mnt/nvme/oxm-vision/events.db:/app/events.db
+      - /mnt/nvme/oxm-vision/face_snaps:/app/face_snaps
+      - /mnt/nvme/oxm-vision/face_db.pkl:/app/face_db.pkl
+      - /tmp/argus_socket:/tmp/argus_socket
+      - /home/oxmorion/oxm-vision/main.py:/app/main.py
+      - /home/oxmorion/oxm-vision/dashboard.py:/app/dashboard.py
+      - /home/oxmorion/oxm-vision/face_reid.py:/app/face_reid.py
+      - /home/oxmorion/oxm-vision/pose.py:/app/pose.py
+      - /home/oxmorion/oxm-vision/db.py:/app/db.py
+      - /home/oxmorion/oxm-vision/csi_worker.py:/app/csi_worker.py
+      - /home/oxmorion/oxm-vision/logo-oxmtech.png:/app/logo-oxmtech.png
+      - /usr/lib/aarch64-linux-gnu/gstreamer-1.0:/usr/lib/aarch64-linux-gnu/gstreamer-1.0
+      - /usr/lib/aarch64-linux-gnu/nvidia:/usr/lib/aarch64-linux-gnu/host-nvidia
+      - /home/oxmorion/shared/insightface_models:/root/.insightface
+      - /mnt/nvme/whisper_cache:/root/.cache/huggingface
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DRIVER_CAPABILITIES=all
+      - DISPLAY=
+      - EGL_PLATFORM=surfaceless
+      - LD_LIBRARY_PATH=/usr/lib/aarch64-linux-gnu/host-nvidia:/usr/lib/aarch64-linux-gnu/nvidia
+      - "ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}"
+      - "TELEGRAM_TOKEN=${TELEGRAM_TOKEN}"
+      - "TELEGRAM_CHAT_ID=${TELEGRAM_CHAT_ID}"
+    command: bash -c "sleep 5 && python3 main.py"

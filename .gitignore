@@ -1,0 +1,60 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Entornos virtuales
+venv/
+.venv/
+env/
+
+# Modelos y binarios grandes
+*.engine
+*.onnx
+*.tflite
+*.pt
+*.whl
+*.pkl
+face_db.pkl
+
+# Datos runtime
+*.jsonl
+*.db
+*.db-wal
+*.db-shm
+audio_clips/
+face_snaps/
+
+# Logs
+*.log
+
+# Secrets / env
+.env
+*.env
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Claude Code
+.claude/
+.mcp.json
+
+# Archivos con credenciales / IPs internas — no van a repo público
+CLAUDE.md
+mcp_jetson/
+
+# Documentos temporales
+~$*
